@@ -62,8 +62,14 @@ def find_college(cname):
 if menu_choice == "Create College":
     cname = st.text_input("Enter New College Name")
     if st.button("CREATE"):
-        st.session_state.colleges.append(college(cname))
-        st.success(f"{cname} created successfully")
+        cname = cname.strip()
+        if not cname:
+            st.error("Please enter a college name")
+        elif find_college(cname):
+            st.warning(f"{cname} already exists")
+        else:
+            st.session_state.colleges.append(college(cname))
+            st.success(f"{cname} created successfully")
 
 elif menu_choice == "Add Student":
     if not st.session_state.colleges:
@@ -97,6 +103,9 @@ elif menu_choice == "Add Teacher":
                 clg.add_teacher(teacher(branch, tname, subject))
                 st.success("teacher added successfully")
 elif menu_choice == "Display Students":
+    if not st.session_state.colleges:
+        st.info("Please insert a college first")
+        st.stop()
     clgname = st.selectbox("Choose college", [c.cname for c in st.session_state.colleges])
     clg = find_college(clgname)
     st.subheader(f"List of Students in {clgname}")
@@ -107,6 +116,9 @@ elif menu_choice == "Display Students":
         st.warning("No student Found")
 
 elif menu_choice == "Display Teachers":
+    if not st.session_state.colleges:
+        st.info("Please insert a college first")
+        st.stop()
     clgname = st.selectbox("Choose college", [c.cname for c in st.session_state.colleges])
     clg = find_college(clgname)
     st.subheader(f"List of Teachers in {clgname}")
@@ -121,4 +133,4 @@ elif menu_choice == "List College":
             st.info("Please insert a college first")
     else:
          for i, c in enumerate(st.session_state.colleges, 1):
-                    st.write(f"{i} : {t.name}")
+                    st.write(f"{i} : {c.cname}")
